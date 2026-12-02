@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Municipal Drainage Control Center</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== LOGIN PAGE ===================== -->
+<section id="loginScreen" class="login-screen">
+  <div class="login-bg-grid"></div>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+          <path d="M24 4C24 4 10 18 10 28a14 14 0 0 0 28 0C38 18 24 4 24 4Z" fill="#2FB6A3" opacity="0.9"/>
+          <path d="M24 14C24 14 16 23 16 29a8 8 0 0 0 16 0c0-6-8-15-8-15Z" fill="#0B2A4A"/>
+        </svg>
+      </div>
+      <p class="brand-eyebrow">WARD-LEVEL INFRASTRUCTURE INTELLIGENCE</p>
+      <h1>Municipal Drainage Control Center</h1>
+      <p class="login-subtitle">Smart IoT Drainage Overflow Monitoring System</p>
+    </div>
+
+    <form id="loginForm" class="login-form">
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="loginEmail" placeholder="officer@municipality.gov.in" required>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </label>
+      <p class="login-notice hidden" id="loginNotice" role="status"></p>
+      <p class="login-error hidden" id="loginError" role="alert"></p>
+      <div class="login-row">
+        <label class="checkbox"><input type="checkbox" id="rememberTerminal" checked> Remember this terminal</label>
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-primary btn-block">Login to Control Center</button>
+      <p class="login-switch" id="toRegisterRow">New to the control center? <a href="#" id="toRegister">Register</a></p>
+    </form>
+
+    <form id="registerForm" class="login-form hidden" novalidate>
+      <p class="register-title">Create your account</p>
+      <label class="field">
+        <span>Full name</span>
+        <input type="text" id="regName" placeholder="e.g. Ravi Kumar" autocomplete="name" required>
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="regEmail" placeholder="officer@municipality.gov.in" autocomplete="email" required>
+      </label>
+      <label class="field">
+        <span>Password <small>(min. 8 characters)</small></span>
+        <input type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password" required>
+      </label>
+      <label class="field">
+        <span>Confirm password</span>
+        <input type="password" id="regConfirm" placeholder="••••••••" autocomplete="new-password" required>
+      </label>
+      <p class="login-error hidden" id="registerError" role="alert"></p>
+      <button type="submit" class="btn-primary btn-block">Register</button>
+      <p class="login-switch">Already registered? <a href="#" id="toLogin">Login</a></p>
+    </form>
+  </div>
+  <p class="login-footer">© 2026 Municipal Public Works Department · Drainage &amp; Stormwater Division</p>
+</section>
+
+<!-- ===================== APP SHELL ===================== -->
+<div id="appShell" class="app-shell hidden">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark small">
+        <svg viewBox="0 0 48 48" width="24" height="24" fill="none">
+          <path d="M24 4C24 4 10 18 10 28a14 14 0 0 0 28 0C38 18 24 4 24 4Z" fill="#2FB6A3" opacity="0.9"/>
+          <path d="M24 14C24 14 16 23 16 29a8 8 0 0 0 16 0c0-6-8-15-8-15Z" fill="#0B2A4A"/>
+        </svg>
+      </div>
+      <div>
+        <p class="sidebar-title">DrainWatch</p>
+        <p class="sidebar-subtitle">Control Center</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-link active" data-page="dashboard"><span class="nav-icon">◧</span>Dashboard</a>
+      <a href="#" class="nav-link" data-page="locations"><span class="nav-icon">▤</span>Drainage Locations</a>
+      <a href="#" class="nav-link" data-page="live"><span class="nav-icon">◉</span>Live Monitoring</a>
+      <a href="#" class="nav-link" data-page="alerts"><span class="nav-icon">⚠</span>Alerts<span class="nav-badge" id="alertNavBadge">0</span></a>
+      <a href="#" class="nav-link" data-page="reports"><span class="nav-icon">▦</span>Reports</a>
+      <a href="#" class="nav-link" data-page="sensors"><span class="nav-icon">◇</span>IoT Sensors</a>
+      <a href="#" class="nav-link" data-page="settings"><span class="nav-icon">⚙</span>Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>System Status</p>
+      <div class="sidebar-status"><span class="dot dot-safe"></span> All gateways nominal</div>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main -->
+  <div class="main-area">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <div class="topbar-left">
+        <p class="topbar-eyebrow">Municipality Authority</p>
+        <h2 id="pageTitle">Dashboard Overview</h2>
+      </div>
+      <div class="topbar-right">
+        <div class="system-online" id="systemOnline"><span class="pulse-dot"></span> <span id="connText">System Online</span></div>
+        <div class="topbar-clock" id="topbarClock">--</div>
+        <button class="icon-btn" id="notifBtn" title="Notifications">
+          🔔<span class="notif-count" id="notifCount">0</span>
+        </button>
+        <div class="user-chip">
+          <div class="avatar">MA</div>
+          <div class="user-meta">
+            <p class="user-name">Municipal Officer</p>
+            <p class="user-role">Drainage Division</p>
+          </div>
+        </div>
+        <button class="btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ============ DASHBOARD PAGE ============ -->
+      <section class="page active" id="page-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-total">▤</div>
+            <div>
+              <p class="stat-label">Total Drainage Locations</p>
+              <p class="stat-value" id="statTotal">0</p>
+              <p class="stat-sub">Across 6 wards</p>
+            </div>
+          </div>
+          <div class="stat-card stat-safe">
+            <div class="stat-icon icon-safe">🟢</div>
+            <div>
+              <p class="stat-label">Safe</p>
+              <p class="stat-value" id="statSafe">0</p>
+              <p class="stat-sub">0–50% water level</p>
+            </div>
+          </div>
+          <div class="stat-card stat-moderate">
+            <div class="stat-icon icon-moderate">🟡</div>
+            <div>
+              <p class="stat-label">Moderate</p>
+              <p class="stat-value" id="statModerate">0</p>
+              <p class="stat-sub">51–75% water level</p>
+            </div>
+          </div>
+          <div class="stat-card stat-danger">
+            <div class="stat-icon icon-danger">🔴</div>
+            <div>
+              <p class="stat-label">Danger</p>
+              <p class="stat-value" id="statDanger">0</p>
+              <p class="stat-sub">76–100% water level</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel panel-chart">
+            <div class="panel-head">
+              <div>
+                <h3>Live Water Level Trend</h3>
+                <p class="panel-sub">All readings across monitored network</p>
+              </div>
+              <div class="legend">
+                <span><i class="sw sw-safe"></i>Safe limit 50%</span>
+                <span><i class="sw sw-moderate"></i>Moderate limit 75%</span>
+                <span><i class="sw sw-danger"></i>Maximum 100%</span>
+              </div>
+            </div>
+            <canvas id="trendChart" height="260"></canvas>
+          </div>
+
+          <div class="panel panel-simulator">
+            <div class="panel-head">
+              <div>
+                <h3>IoT Demo Simulator</h3>
+                <p class="panel-sub demo-flag">DEMO DATA — IoT SENSOR SIMULATION</p>
+              </div>
+            </div>
+            <label class="field">
+              <span>Select Drainage Location</span>
+              <select id="simLocationSelect"></select>
+            </label>
+            <div class="sim-current">
+              <p>Current reading</p>
+              <p class="sim-current-value" id="simCurrentValue">--%</p>
+              <span class="badge" id="simCurrentBadge">--</span>
+            </div>
+            <div class="sim-buttons">
+              <button class="btn-sim btn-sim-safe" data-sim="safe">Simulate Safe</button>
+              <button class="btn-sim btn-sim-moderate" data-sim="moderate">Simulate Moderate</button>
+              <button class="btn-sim btn-sim-danger" data-sim="danger">Simulate Danger</button>
+              <button class="btn-sim btn-sim-random" data-sim="random">Random Reading</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Recent Locations Snapshot</h3>
+              <p class="panel-sub">Latest telemetry across the ward network</p>
+            </div>
+            <a href="#" class="link-btn" data-page-link="locations">View full table →</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="dashboardMiniTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LOCATIONS PAGE ============ -->
+      <section class="page" id="page-locations">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Drainage Locations</h3>
+              <p class="panel-sub">Full sensor network across the municipality</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <input type="text" id="locSearch" placeholder="Search by location, ward or sensor ID...">
+            <select id="locStatusFilter">
+              <option value="all">All statuses</option>
+              <option value="safe">Safe</option>
+              <option value="moderate">Moderate</option>
+              <option value="danger">Danger</option>
+            </select>
+            <select id="locWardFilter">
+              <option value="all">All wards</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="locationsTable">
+              <thead>
+                <tr>
+                  <th>Location</th><th>Ward</th><th>Sensor ID</th><th>Water Level</th>
+                  <th>Status</th><th>Flow Rate</th><th>Distance</th><th>Sensor Status</th>
+                  <th>Last Updated</th><th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="locationsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIVE MONITORING PAGE ============ -->
+      <section class="page" id="page-live">
+        <div class="panel-head standalone">
+          <div>
+            <h3>Live Monitoring</h3>
+            <p class="panel-sub">Real-time animated tank levels per drainage point</p>
+          </div>
+        </div>
+        <div class="live-grid" id="liveGrid"></div>
+
+        <div class="panel map-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Municipal Drainage Map</h3>
+              <p class="panel-sub">Ward-wise sensor placement · click a marker for details</p>
+            </div>
+            <div class="legend">
+              <span><i class="sw sw-safe"></i>Safe</span>
+              <span><i class="sw sw-moderate"></i>Moderate</span>
+              <span><i class="sw sw-danger"></i>Danger</span>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <svg id="drainMap" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ALERTS PAGE ============ -->
+      <section class="page" id="page-alerts">
+        <div class="panel-head standalone">
+          <div>
+            <h3>Alert System</h3>
+            <p class="panel-sub">Overflow risk and monitoring alerts</p>
+          </div>
+          <select id="alertSeverityFilter">
+            <option value="all">All severities</option>
+            <option value="danger">Danger only</option>
+            <option value="moderate">Moderate only</option>
+          </select>
+        </div>
+        <div class="alerts-list" id="alertsList"></div>
+      </section>
+
+      <!-- ============ REPORTS PAGE ============ -->
+      <section class="page" id="page-reports">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Reports</h3>
+              <p class="panel-sub">Historical performance for a selected drainage location</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <select id="reportLocationSelect"></select>
+            <button class="btn-secondary" id="exportCsvBtn">⬇ Export CSV</button>
+            <button class="btn-secondary" id="printReportBtn">🖨 Print Report</button>
+          </div>
+          <div class="stat-grid report-stat-grid">
+            <div class="stat-card"><div><p class="stat-label">Minimum Level</p><p class="stat-value" id="repMin">--%</p></div></div>
+            <div class="stat-card"><div><p class="stat-label">Maximum Level</p><p class="stat-value" id="repMax">--%</p></div></div>
+            <div class="stat-card"><div><p class="stat-label">Average Level</p><p class="stat-value" id="repAvg">--%</p></div></div>
+            <div class="stat-card stat-danger"><div><p class="stat-label">Danger Events</p><p class="stat-value" id="repDanger">0</p></div></div>
+            <div class="stat-card stat-moderate"><div><p class="stat-label">Moderate Events</p><p class="stat-value" id="repModerate">0</p></div></div>
+          </div>
+          <div id="reportPrintArea">
+            <h4 class="report-chart-title">Historical Water Level — <span id="repLocationName"></span></h4>
+            <canvas id="reportChart" height="240"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ IoT SENSORS PAGE ============ -->
+      <section class="page" id="page-sensors">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>IoT Sensors</h3>
+              <p class="panel-sub">Ultrasonic water-level sensor network status</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="sensorsTable">
+              <thead>
+                <tr>
+                  <th>Sensor ID</th><th>Location</th><th>Type</th><th>Water Level</th>
+                  <th>Distance</th><th>Flow Rate</th><th>Battery</th><th>Signal</th>
+                  <th>Status</th><th>Last Communication</th>
+                </tr>
+              </thead>
+              <tbody id="sensorsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS PAGE ============ -->
+      <section class="page" id="page-settings">
+        <div class="panel settings-panel">
+          <div class="panel-head"><div><h3>Settings</h3><p class="panel-sub">Saved on the server and shared across the control center</p></div></div>
+
+          <div class="settings-row">
+            <label class="field"><span>Municipality Name</span>
+              <input type="text" id="setMunicipality" placeholder="e.g. Vijayawada Municipal Corporation">
+            </label>
+          </div>
+
+          <div class="settings-toggle-group">
+            <div class="toggle-row">
+              <div><p class="toggle-title">Danger Alerts</p><p class="toggle-sub">Notify immediately when a location crosses 76%</p></div>
+              <label class="switch"><input type="checkbox" id="setDangerAlerts" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><p class="toggle-title">Moderate Alerts</p><p class="toggle-sub">Notify when a location crosses 51%</p></div>
+              <label class="switch"><input type="checkbox" id="setModerateAlerts" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><p class="toggle-title">Demo Mode</p><p class="toggle-sub">Enable the IoT demo simulator and automatic demo readings</p></div>
+              <label class="switch"><input type="checkbox" id="setDemoMode" checked><span class="slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <div><p class="toggle-title">Dark Mode</p><p class="toggle-sub">Switch the control center to a dark theme</p></div>
+              <label class="switch"><input type="checkbox" id="setDarkMode"><span class="slider"></span></label>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+          <p class="save-confirm hidden" id="saveConfirm">✓ Settings saved</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Marker popup template -->
+<div class="marker-popup hidden" id="markerPopup"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
