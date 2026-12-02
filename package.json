@@ -1,0 +1,9 @@
+{
+  "name": "drainwatch-backend",
+  "version": "1.0.0",
+  "description": "Municipal Drainage Control Center backend (zero dependencies)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
